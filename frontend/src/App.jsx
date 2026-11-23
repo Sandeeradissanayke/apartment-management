@@ -113,7 +113,7 @@ const sampleApartmentDetails = {
     description: 'A comfortable two-bedroom apartment.'
   },
   'UK First Floor 01': {
-    image: '/apartments/uk%201st%20floor%201.jpeg',
+    image: '/apartments/uk%201st%20floor%20%201.jpeg',
     description: 'A comfortable two-bedroom apartment.'
   },
   'UK First Floor 02': {
