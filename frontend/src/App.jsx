@@ -102,24 +102,50 @@ const BlossomBranch = ({ className }) => (
 
 const API_URL = 'http://localhost:5002/api/apartments';
 
-const sampleApartmentDetails = [
-  {
-    image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0',
-    description: 'A beautifully designed apartment with a spacious living area, comfortable furniture and a relaxing atmosphere.'
+
+const sampleApartmentDetails = {
+  'UK Ground Floor 01': {
+    image: '/apartments/uk%20ground%20floor%201.jpeg',
+    description: 'A comfortable two-bedroom apartment.'
   },
-  {
-    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c',
-    description: 'A modern apartment featuring elegant interiors, natural lighting and a peaceful environment.'
+  'UK Ground Floor 02': {
+    image: '/apartments/uk%20ground%20floor%202.jpeg',
+    description: 'A comfortable two-bedroom apartment.'
   },
-  {
-    image: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d',
-    description: 'A stylish residential space with modern facilities, beautiful interiors and a comfortable living experience.'
+  'UK First Floor 01': {
+    image: '/apartments/uk%201st%20floor%201.jpeg',
+    description: 'A comfortable two-bedroom apartment.'
   },
-  {
-    image: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea',
-    description: 'A welcoming apartment designed for comfort, relaxation and an enjoyable stay.'
+  'UK First Floor 02': {
+    image: '/apartments/uk%201st%20floor%202.jpeg',
+    description: 'A comfortable two-bedroom apartment.'
+  },
+  'Wattala Ground Floor': {
+    image: '/apartments/wattala%20ground%20floor.jpeg',
+    description: 'A comfortable two-bedroom apartment.'
+  },
+  'Wattala First Floor': {
+    image: '/apartments/wattala%20first%20floor.jpeg',
+    description: 'A comfortable two-bedroom apartment.'
+  },
+  'Wattala Second Floor': {
+    image: '/apartments/wattala%20second%20floor.jpeg',
+    description: 'A comfortable two-bedroom apartment.'
+  },
+  'Wattala Suite 01': {
+    image: '/apartments/wattala%20suite%201.jpeg',
+    description: 'A comfortable one-bedroom suite.'
+  },
+  'Wattala Suite 02': {
+    image: '/apartments/wattala%20suite%202.jpeg',
+    description: 'A comfortable one-bedroom suite.'
+  },
+  'Wattala Attick': {
+    image: '/apartments/wattala%20attick.jpeg',
+    description: 'A comfortable one-bedroom apartment.'
   }
-];
+};
+
 
 function App() {
   const [apartments, setApartments] = useState([]);
@@ -441,9 +467,7 @@ const handleBookingSave = async (id) => {
 
     <div className="apartment-gallery-grid">
       {apartments.map((apt, index) => {
-        const details = sampleApartmentDetails[
-          index % sampleApartmentDetails.length
-        ];
+        const details = sampleApartmentDetails[apt.apartmentNumber];
 
         return (
           <div className="gallery-card" key={apt._id}>
@@ -521,6 +545,7 @@ onChange={(e) => setNewApt({
         )}
 
         {activeMenu === 'Dashboard' && (
+          <>
         
 
         {/* STATISTICS CARDS */}
@@ -696,8 +721,9 @@ onChange={(e) => setNewApt({
             </table>
           </div>
           
-        </section>
-        )}
+                </section>
+  </>
+)}
         
 
         {/* BOTTOM BRAND WATERMARK */}
