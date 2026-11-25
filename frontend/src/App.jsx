@@ -447,10 +447,15 @@ const handleBookingSave = async (id) => {
               <span className="line"></span>
             </div>
           </div>
-          <button className="add-button" onClick={() => setShowAddForm(!showAddForm)}>
-            <Plus size={16} />
-            <span>Add Apartment</span>
-          </button>
+          {activeMenu === 'Dashboard' && (
+  <button
+    className="add-button"
+    onClick={() => setShowAddForm(!showAddForm)}
+  >
+    <Plus size={16} />
+    <span>Add Apartment</span>
+  </button>
+)}
         </header>
 
         {activeMenu === 'Apartments' && (
