@@ -9,6 +9,7 @@ require("dotenv").config({
 
 const connectDB = require("./config/db");
 const apartmentRoutes = require("./routes/apartmentRoutes");
+const tenantRoutes = require("./routes/tenantRoutes");
 
 const app = express();
 
@@ -25,6 +26,7 @@ app.get("/", (req, res) => {
 
 // Apartment routes
 app.use("/api/apartments", apartmentRoutes);
+app.use("/api/tenants", tenantRoutes);
 
 // Error handling middleware
 app.use(notFound);

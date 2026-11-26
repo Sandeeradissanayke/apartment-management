@@ -101,6 +101,7 @@ const BlossomBranch = ({ className }) => (
 );
 
 const API_URL = 'http://localhost:5002/api/apartments';
+const TENANT_API_URL = 'http://localhost:5002/api/tenants';
 
 
 const sampleApartmentDetails = {
@@ -152,6 +153,9 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [bookingDrafts, setBookingDrafts] = useState({});
+  const [tenants, setTenants] = useState([]);
+const [tenantLoading, setTenantLoading] = useState(true);
+const [tenantError, setTenantError] = useState('');
 
   useEffect(() => {
     const fetchApartments = async () => {
@@ -173,6 +177,27 @@ function App() {
 
     fetchApartments();
   }, []);
+
+  useEffect(() => {
+  const fetchTenants = async () => {
+    try {
+      const response = await fetch(TENANT_API_URL);
+
+      if (!response.ok) {
+        throw new Error('Failed to load tenants');
+      }
+
+      const data = await response.json();
+      setTenants(data);
+    } catch (err) {
+      setTenantError(err.message);
+    } finally {
+      setTenantLoading(false);
+    }
+  };
+
+  fetchTenants();
+}, []);
 
   const [activeMenu, setActiveMenu] = useState('Dashboard');
   const [selectedApartment, setSelectedApartment] = useState(null);
