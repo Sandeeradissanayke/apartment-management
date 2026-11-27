@@ -526,6 +526,61 @@ const handleBookingSave = async (id) => {
   </section>
 )}
 
+{activeMenu === 'Tenants' && (
+  <section className="tenant-gallery">
+    <div className="gallery-heading">
+      <div>
+        <h2>Our Tenants</h2>
+        <p>Manage Cherry Land residents</p>
+      </div>
+
+      <span className="gallery-count">
+        {tenants.length} Tenants
+      </span>
+    </div>
+
+    {tenantLoading ? (
+      <p>Loading tenants...</p>
+    ) : tenantError ? (
+      <p>{tenantError}</p>
+    ) : tenants.length === 0 ? (
+      <div className="tenant-empty">
+        <Users size={40} />
+        <h3>No Tenants Yet</h3>
+        <p>Tenant details will appear here when you add tenants.</p>
+      </div>
+    ) : (
+      <div className="tenant-grid">
+        {tenants.map((tenant) => (
+          <div className="tenant-card" key={tenant._id}>
+            <div className="tenant-avatar">
+              {tenant.avatar ? (
+                <img src={tenant.avatar} alt={tenant.fullName} />
+              ) : (
+                tenant.fullName?.charAt(0).toUpperCase()
+              )}
+            </div>
+
+            <div className="tenant-card-content">
+              <h3>{tenant.fullName}</h3>
+              <p className="tenant-id">{tenant.tenantId}</p>
+
+              <p>📞 {tenant.phone}</p>
+              <p>🏠 {tenant.apartment?.apartmentNumber || 'N/A'}</p>
+              <p>📅 Check-in: {formatBookingDate(tenant.checkIn)}</p>
+              <p>📅 Check-out: {formatBookingDate(tenant.checkOut)}</p>
+
+              <span className={`tenant-status ${(tenant.status || 'Active').toLowerCase()}`}>
+                {tenant.status || 'Active'}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
+  </section>
+)}
+
         {/* COLLAPSIBLE ADD FORM */}
         {activeMenu === 'Dashboard' && showAddForm && (
           <section className="form-card">
