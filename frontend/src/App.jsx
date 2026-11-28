@@ -156,6 +156,50 @@ function App() {
   const [tenants, setTenants] = useState([]);
 const [tenantLoading, setTenantLoading] = useState(true);
 const [tenantError, setTenantError] = useState('');
+const [showTenantForm, setShowTenantForm] = useState(false);
+
+const handleAddTenant = async (e) => {
+  e.preventDefault();
+
+  const formData = new FormData(e.currentTarget);
+
+  const tenantData = {
+    fullName: formData.get('fullName'),
+    phone: formData.get('phone'),
+    apartment: formData.get('apartment'),
+    checkIn: formData.get('checkIn'),
+    checkOut: formData.get('checkOut'),
+  };
+
+  try {
+    const response = await fetch(TENANT_API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(tenantData),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Failed to add tenant');
+    }
+
+    const tenantsResponse = await fetch(TENANT_API_URL);
+    const updatedTenants = await tenantsResponse.json();
+    setTenants(updatedTenants);
+
+    const apartmentsResponse = await fetch(API_URL);
+    const updatedApartments = await apartmentsResponse.json();
+    setApartments(updatedApartments);
+
+    setShowTenantForm(false);
+    alert('Tenant added successfully!');
+  } catch (error) {
+    alert(error.message);
+  }
+};
 
   useEffect(() => {
     const fetchApartments = async () => {
@@ -534,9 +578,67 @@ const handleBookingSave = async (id) => {
         <p>Manage Cherry Land residents</p>
       </div>
 
-      <span className="gallery-count">
-        {tenants.length} Tenants
-      </span>
+     <div className="tenant-heading-actions">
+  <span className="gallery-count">
+    {tenants.length} Tenants
+  </span>
+
+  <button
+    className="add-tenant-btn"
+    onClick={() => setShowTenantForm(!showTenantForm)}
+  >
+    <Plus size={18} />
+    Add Tenant
+  </button>
+</div>
+{showTenantForm && (
+  <div className="tenant-form-container">
+    <h3>Add New Tenant</h3>
+
+    
+    <form className="tenant-form" onSubmit={handleAddTenant}>
+  <input
+    type="text"
+    name="fullName"
+    placeholder="Tenant Full Name"
+    required
+  />
+
+  <input
+    type="tel"
+    name="phone"
+    placeholder="Contact Number"
+    required
+  />
+
+  <select name="apartment" required defaultValue="">
+    <option value="" disabled>Select Apartment</option>
+
+    {apartments
+      .filter((apartment) => apartment.status === 'Available')
+      .map((apartment) => (
+        <option key={apartment._id} value={apartment._id}>
+          {apartment.apartmentNumber} - {apartment.bedroomType}
+        </option>
+      ))}
+  </select>
+
+  <label>Check-in Date</label>
+  <input type="date" name="checkIn" required />
+
+  <label>Check-out Date</label>
+  <input type="date" name="checkOut" required />
+
+  <div className="tenant-form-actions">
+    <button type="button" onClick={() => setShowTenantForm(false)}>
+      Cancel
+    </button>
+
+    <button type="submit">Save Tenant</button>
+  </div>
+</form>
+  </div>
+)}
     </div>
 
     {tenantLoading ? (
