@@ -1050,3 +1050,149 @@ tbody tr:has(.booking-inputs) td {
   color: #817579;
   font-size: 14px;
 }
+
+
+/* TENANT HEADING ACTIONS */
+
+.tenant-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* ADD TENANT BUTTON */
+
+.add-tenant-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #a52a42, #c7435b);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(165, 42, 66, 0.18);
+  transition: all 0.25s ease;
+}
+
+.add-tenant-btn:hover {
+  background: #8f2037;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(165, 42, 66, 0.25);
+}
+
+.add-tenant-btn:active {
+  transform: scale(0.97);
+}
+
+
+
+/* TENANT FORM CONTAINER */
+
+.tenant-form-container {
+  background: #ffffff;
+  border: 1px solid #f1dadd;
+  border-radius: 18px;
+  padding: 28px;
+  margin-top: 24px;
+  box-shadow: 0 8px 25px rgba(120, 30, 45, 0.08);
+  max-width: 650px;
+  animation: tenantFormAppear 0.25s ease;
+}
+
+.tenant-form-container h3 {
+  color: #a52a42;
+  font-size: 21px;
+  margin-bottom: 22px;
+}
+
+.tenant-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.tenant-form input,
+.tenant-form select {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #ead6da;
+  border-radius: 10px;
+  background: #fffafb;
+  color: #352b2e;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.tenant-form input:focus,
+.tenant-form select:focus {
+  border-color: #b8324e;
+  box-shadow: 0 0 0 3px rgba(184, 50, 78, 0.1);
+}
+
+.tenant-form label {
+  color: #75666a;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: -10px;
+}
+
+.tenant-form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.tenant-form-actions button {
+  padding: 12px 20px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.tenant-form-actions button[type="button"] {
+  background: #fff;
+  color: #8c3548;
+  border: 1px solid #e5c6cd;
+}
+
+.tenant-form-actions button[type="submit"] {
+  background: #a52a42;
+  color: #fff;
+  border: 1px solid #a52a42;
+}
+
+.tenant-form-actions button:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+@keyframes tenantFormAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .tenant-form-container {
+    padding: 20px;
+  }
+
+  .tenant-form {
+    grid-template-columns: 1fr;
+  }
+}
