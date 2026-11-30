@@ -623,11 +623,15 @@ const handleBookingSave = async (id) => {
       ))}
   </select>
 
+  <div className="tenant-date-field">
   <label>Check-in Date</label>
   <input type="date" name="checkIn" required />
+</div>
 
+<div className="tenant-date-field">
   <label>Check-out Date</label>
   <input type="date" name="checkOut" required />
+</div>
 
   <div className="tenant-form-actions">
     <button type="button" onClick={() => setShowTenantForm(false)}>

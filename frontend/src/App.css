@@ -1196,3 +1196,20 @@ tbody tr:has(.booking-inputs) td {
     grid-template-columns: 1fr;
   }
 }
+
+.tenant-date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.tenant-date-field label {
+  margin: 0;
+  color: #75666a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tenant-date-field input {
+  width: 100%;
+}
