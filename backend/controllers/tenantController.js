@@ -1,6 +1,5 @@
 
 const Tenant = require('../models/Tenant');
-const Apartment = require('../models/Apartment');
 const mongoose = require('mongoose');
 
 // Get all tenants
@@ -52,20 +51,6 @@ const addTenant = async (req, res) => {
       });
     }
 
-    const apartmentData = await Apartment.findById(apartment);
-
-    if (!apartmentData) {
-      return res.status(404).json({
-        message: 'Apartment not found'
-      });
-    }
-
-    if (apartmentData.status === 'Booked') {
-      return res.status(409).json({
-        message: 'This apartment is already booked'
-      });
-    }
-
     const tenantId = `T${Date.now()}`;
 
     const tenant = await Tenant.create({
@@ -78,12 +63,6 @@ const addTenant = async (req, res) => {
       avatar: avatar || '',
       status: 'Active'
     });
-
-    apartmentData.status = 'Booked';
-    apartmentData.bookingFrom = fromDate;
-    apartmentData.bookingTo = toDate;
-
-    await apartmentData.save();
 
     const savedTenant = await Tenant.findById(tenant._id)
       .populate('apartment', 'apartmentNumber bedroomType');
@@ -167,22 +146,6 @@ const updateTenant = async (req, res) => {
 
     await tenant.save();
 
-    const apartmentData = await Apartment.findById(tenant.apartment);
-
-    if (apartmentData) {
-      if (tenant.status === 'Checked-out') {
-        apartmentData.status = 'Available';
-        apartmentData.bookingFrom = null;
-        apartmentData.bookingTo = null;
-      } else {
-        apartmentData.status = 'Booked';
-        apartmentData.bookingFrom = tenant.checkIn;
-        apartmentData.bookingTo = tenant.checkOut;
-      }
-
-      await apartmentData.save();
-    }
-
     const updatedTenant = await Tenant.findById(tenant._id)
       .populate('apartment', 'apartmentNumber bedroomType');
 
@@ -207,12 +170,6 @@ const deleteTenant = async (req, res) => {
     if (!tenant) {
       return res.status(404).json({
         message: 'Tenant not found'
-      });
-    }
-
-    if (tenant.status === 'Active') {
-      return res.status(409).json({
-        message: 'Check out the tenant before deleting'
       });
     }
 
