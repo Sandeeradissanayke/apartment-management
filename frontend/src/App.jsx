@@ -157,7 +157,83 @@ function App() {
 const [tenantLoading, setTenantLoading] = useState(true);
 const [tenantError, setTenantError] = useState('');
 const [showTenantForm, setShowTenantForm] = useState(false);
+const [editingTenant, setEditingTenant] = useState(null);
 
+const handleUpdateTenant = async (e) => {
+  e.preventDefault();
+
+  const formData = new FormData(e.currentTarget);
+
+  const tenantData = {
+    fullName: formData.get('fullName'),
+    phone: formData.get('phone'),
+    checkIn: formData.get('checkIn'),
+    checkOut: formData.get('checkOut'),
+  };
+
+  try {
+    const response = await fetch(
+      `${TENANT_API_URL}/${editingTenant._id}`,
+      {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(tenantData),
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Failed to update tenant');
+    }
+
+    const tenantsResponse = await fetch(TENANT_API_URL);
+    const updatedTenants = await tenantsResponse.json();
+
+    setTenants(updatedTenants);
+    setEditingTenant(null);
+    setShowTenantForm(false);
+
+    alert('Tenant updated successfully!');
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+const handleDeleteTenant = async (id) => {
+  const confirmDelete = window.confirm(
+    'Are you sure you want to delete this tenant?'
+  );
+
+  if (!confirmDelete) return;
+
+  try {
+    const response = await fetch(`${TENANT_API_URL}/${id}`, {
+      method: 'DELETE',
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Failed to delete tenant');
+    }
+
+    setTenants((prev) =>
+      prev.filter((tenant) => tenant._id !== id)
+    );
+
+    alert('Tenant deleted successfully!');
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+const handleEditTenant = (tenant) => {
+  setEditingTenant(tenant);
+  setShowTenantForm(true);
+};
 const handleAddTenant = async (e) => {
   e.preventDefault();
 
@@ -591,58 +667,102 @@ const handleBookingSave = async (id) => {
     Add Tenant
   </button>
 </div>
+
 {showTenantForm && (
   <div className="tenant-form-container">
-    <h3>Add New Tenant</h3>
+    <h3>
+      {editingTenant ? 'Edit Tenant' : 'Add New Tenant'}
+    </h3>
 
-    
-    <form className="tenant-form" onSubmit={handleAddTenant}>
-  <input
-    type="text"
-    name="fullName"
-    placeholder="Tenant Full Name"
-    required
-  />
+    <form
+      className="tenant-form"
+      onSubmit={editingTenant ? handleUpdateTenant : handleAddTenant}
+    >
+      {/* Tenant Name */}
+      <input
+        type="text"
+        name="fullName"
+        placeholder="Tenant Full Name"
+        required
+        defaultValue={editingTenant?.fullName || ''}
+      />
 
-  <input
-    type="tel"
-    name="phone"
-    placeholder="Contact Number"
-    required
-  />
+      {/* Contact Number */}
+      <input
+        type="tel"
+        name="phone"
+        placeholder="Contact Number"
+        required
+        defaultValue={editingTenant?.phone || ''}
+      />
 
-  <select name="apartment" required defaultValue="">
-    <option value="" disabled>Select Apartment</option>
+      {/* Apartment - only when adding */}
+      {!editingTenant && (
+        <select name="apartment" required defaultValue="">
+          <option value="" disabled>
+            Select Apartment
+          </option>
 
-    {apartments
-      .filter((apartment) => apartment.status === 'Available')
-      .map((apartment) => (
-        <option key={apartment._id} value={apartment._id}>
-          {apartment.apartmentNumber} - {apartment.bedroomType}
-        </option>
-      ))}
-  </select>
+          {apartments
+            .filter((apartment) => apartment.status === 'Available')
+            .map((apartment) => (
+              <option key={apartment._id} value={apartment._id}>
+                {apartment.apartmentNumber} - {apartment.bedroomType}
+              </option>
+            ))}
+        </select>
+      )}
 
-  <div className="tenant-date-field">
-  <label>Check-in Date</label>
-  <input type="date" name="checkIn" required />
-</div>
+      {/* Check-in Date */}
+      <div className="tenant-date-field">
+        <label>Check-in Date</label>
+        <input
+          type="date"
+          name="checkIn"
+          required
+          defaultValue={
+            editingTenant?.checkIn
+              ? new Date(editingTenant.checkIn).toISOString().split('T')[0]
+              : ''
+          }
+        />
+      </div>
 
-<div className="tenant-date-field">
-  <label>Check-out Date</label>
-  <input type="date" name="checkOut" required />
-</div>
+      {/* Check-out Date */}
+      <div className="tenant-date-field">
+        <label>Check-out Date</label>
+        <input
+          type="date"
+          name="checkOut"
+          required
+          defaultValue={
+            editingTenant?.checkOut
+              ? new Date(editingTenant.checkOut).toISOString().split('T')[0]
+              : ''
+          }
+        />
+      </div>
 
-  <div className="tenant-form-actions">
-    <button type="button" onClick={() => setShowTenantForm(false)}>
-      Cancel
-    </button>
+      {/* Form Buttons */}
+      <div className="tenant-form-actions">
+        <button
+          type="button"
+          onClick={() => {
+            setShowTenantForm(false);
+            setEditingTenant(null);
+          }}
+        >
+          Cancel
+        </button>
 
-    <button type="submit">Save Tenant</button>
-  </div>
-</form>
+        <button type="submit">
+          {editingTenant ? 'Update Tenant' : 'Save Tenant'}
+        </button>
+      </div>
+    </form>
   </div>
 )}
+
     </div>
 
     {tenantLoading ? (
@@ -679,6 +799,20 @@ const handleBookingSave = async (id) => {
               <span className={`tenant-status ${(tenant.status || 'Active').toLowerCase()}`}>
                 {tenant.status || 'Active'}
               </span>
+
+              <div className="tenant-card-actions">
+  <button
+    onClick={() => handleEditTenant(tenant)}
+  >
+    Edit
+  </button>
+
+  <button
+    onClick={() => handleDeleteTenant(tenant._id)}
+  >
+    Delete
+  </button>
+</div>
             </div>
           </div>
         ))}
