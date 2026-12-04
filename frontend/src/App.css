@@ -994,9 +994,12 @@ tbody tr:has(.booking-inputs) td {
 }
 
 .tenant-card-content h3 {
-  font-size: 17px;
-  color: #292124;
-  margin-bottom: 4px;
+  font-size: 21px;
+  font-weight: 700;
+  color: #6d1026;
+  margin-bottom: 7px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .tenant-card-content p {
